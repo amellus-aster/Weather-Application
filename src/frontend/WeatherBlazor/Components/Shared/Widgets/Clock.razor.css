@@ -1,0 +1,12 @@
+.time-text {
+    color: white;
+    font-size: 70px;
+    text-align: center;
+}
+.digital-clock { 
+    height: 200px;
+    width: 350px;
+    padding: 20px; 
+    border: 2px solid white;
+    border-radius: 26px;
+}

@@ -1,0 +1,31 @@
+@implements IDisposable
+@rendermode InteractiveServer
+
+<div class="digital-clock">
+    <span class="time-text">@currentTime</span>
+    <p class="text-opacity-25">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+</div>
+
+@code {
+    private string currentTime = DateTime.Now.ToString("HH:mm:ss");
+    private System.Timers.Timer? timer;
+    protected override void OnInitialized()
+    {
+        timer = new System.Timers.Timer(1000);
+        timer.Elapsed += UpdateClock;
+        timer.Start();
+    }
+    private void UpdateClock(object? sender, System.Timers.ElapsedEventArgs e)
+    {
+        InvokeAsync(() =>
+        {
+            currentTime = DateTime.Now.ToString("HH:mm:ss");
+            StateHasChanged();
+        });
+    }
+    public void Dispose(){
+        timer?.Stop(); 
+        timer?.Dispose();
+    }
+
+}

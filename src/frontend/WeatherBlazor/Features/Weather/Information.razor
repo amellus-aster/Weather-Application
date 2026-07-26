@@ -1,0 +1,95 @@
+@using MyWeatherApplication.Application.DTOs
+@using System.Text.Json
+@inject IWebHostEnvironment Env
+@inject WeatherIconHelper helper
+@if (CurrentWeatherData != null)
+{
+    <div class="d-flex flex-column text-center">
+        <div class="d-flex flex-row justify-content-center gap-5 align-items-center ">
+            <div>
+                <h3 class="text-info">@CurrentWeatherData?.Location</h3>
+                <p class="mb-0">Country: @CurrentWeatherData?.Country</p>
+            </div>
+
+         
+            <i class="@GetClassIcon(CurrentWeatherData!.Condition)"></i>
+
+             
+       
+        </div>
+
+     
+
+        <div class="d-flex flex-row justify-content-center">
+            <div class="d-flex flex-column p-4">
+                <p class="fs-5">Temperature: @CurrentWeatherData?.TemperatureC ℃</p>
+                <p class="fs-5">Condition: @CurrentWeatherData?.Condition</p>
+            </div>
+            <div class="d-flex flex-column p-4">
+                <p class="fs-5">Humidity: @CurrentWeatherData?.Humidity</p>
+                <p class="fs-5">Cloud: @CurrentWeatherData?.Cloud</p>
+            </div>
+        </div>
+
+ 
+    </div>
+
+}
+else if (ForecastWeatherData != null)
+{
+    <div class="d-flex flex-column text-center">
+        <div class="d-flex flex-row justify-content-center gap-5 align-items-center ">
+            <div>
+                <h3 class="text-info">@ForecastWeatherData?.Location</h3>
+                <p>Country: @ForecastWeatherData?.Country</p>
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-row justify-content-center gap-1">
+            @foreach (var day in ForecastWeatherData!.Forecast)
+            {
+                <div class="fore-block text-start">
+                    <p class="mb-1 fw-bold text-info" style="text-align: center;">@day.Date</p>
+                    <p class="mb-1"> - Avarage Temperature: @day.AvgTempC ℃</p>
+                    <p class="mb-1"> - Max Temperature: @day.MaxTempC</p>
+                    <p class="mb-1"> - Min Temperature: @day.MinTempC</p>
+                    <p class="mb-1"> - Condition: @day.Condition</p>
+                    <p class="mb-1"> - Sunrise: @day.Sunrise</p>
+                    <p class="mb-1"> - Sunset: @day.Sunset</p>
+                    <p class="mb-1"> - Moon Phase: @day.MoonPhase</p>
+
+                    
+
+                </div>
+            }
+        </div>
+
+    </div>
+}
+
+
+
+
+@code {
+    [Parameter]
+    public CurrentWeatherDto? CurrentWeatherData { get; set; }
+    [Parameter]
+    public ForecastWeatherDto? ForecastWeatherData { get; set; }
+    private List<WeatherCodeMapping>? weatherMappings;
+
+    private string GetClassIcon(string condition)
+    {
+        string filePath = Path.Combine(Env.WebRootPath, "weather_conditions.json");
+        string jsonText = File.ReadAllText(filePath);
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        weatherMappings = JsonSerializer.Deserialize<List<WeatherCodeMapping>>(jsonText, options);
+        return helper.GetClassIcon(condition, weatherMappings); 
+        
+    }
+
+
+   
+
+
+}

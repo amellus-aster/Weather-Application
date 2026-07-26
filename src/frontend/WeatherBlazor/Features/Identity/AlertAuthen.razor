@@ -1,0 +1,20 @@
+@inject LoginViewModel LVM
+@inject RegisterViewModel RVM; 
+
+@if (RVM.Alert != null)
+{
+    <div style="position: absolute; top: 0; left: 50px;">
+        <p class="text-info">@RVM.Alert</p>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        RVM.OnNotifyChange += StateHasChanged;
+    }
+    public void Dispose()
+    {
+        RVM.OnNotifyChange -= StateHasChanged;
+    }
+}

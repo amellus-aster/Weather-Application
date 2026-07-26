@@ -1,0 +1,17 @@
+
+**/bin/
+**/obj/
+
+.vs/
+.vscode/
+*.suo
+*.user
+*.sln.docstates
+
+
+.git/
+.github/
+.gitignore
+
+**/*.UserSecrets/
+**/appsettings.Development.json

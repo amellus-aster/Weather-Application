@@ -1,0 +1,9 @@
+body { 
+    background-color: #02012b;
+}
+p {
+    color: white;
+}
+main { 
+    flex: 1 ;
+}

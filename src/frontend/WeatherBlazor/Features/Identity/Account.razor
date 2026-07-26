@@ -1,0 +1,34 @@
+@inject RegisterViewModel RVM
+@inject LoginViewModel LVM
+
+@if (LVM.IsLogged)
+{
+    <div class="account-container">
+        <i class="bi bi-person-circle fs-3"></i>
+    </div>
+
+}
+else
+{
+    <div class="account-container">
+        <button class="acc-button" @onclick="RVM.OpenWindow">
+            <p>Register</p>
+
+        </button>
+        <button class="acc-button" @onclick="LVM.OpenWindow">
+            <p>Login</p>
+
+        </button>
+    </div>
+}
+@code {
+    protected override void OnInitialized()
+    {
+        LVM.OnNotifyChange += StateHasChanged;
+    }
+    public void Dispose()
+    {
+        LVM.OnNotifyChange -= StateHasChanged;
+    }
+}
+

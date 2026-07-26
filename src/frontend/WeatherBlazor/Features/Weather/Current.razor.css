@@ -1,0 +1,10 @@
+.current-block{
+    height: 300px;
+    width: 500px ;
+    border-radius: 18px;
+    /* background-color: orange; */
+}
+.list-current-blocks { 
+    display: flex;
+    flex-direction: row;
+}

@@ -1,0 +1,19 @@
+.account-container {
+    position:absolute;
+    top: 6px;
+    right: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+
+}
+.acc-button { 
+    padding: 10px;
+    border: 2px solid white; 
+    border-radius: 12px;
+    background-color: transparent;
+}
+p{
+    margin: 0;
+}

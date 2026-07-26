@@ -1,0 +1,16 @@
+.forecast-block { 
+    height: 200px;
+    width: 200px;
+    border-radius: 12px;
+    /* background-color: red; */
+}
+.list-forecast-blocks{ 
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+}
+p {
+    text-align: left;
+}

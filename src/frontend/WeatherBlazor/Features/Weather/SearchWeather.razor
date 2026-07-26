@@ -1,0 +1,24 @@
+
+@inject SearchViewModel SVM
+
+<div class="input-group dropdown" style="height: 50px; width: 60%;">
+    <input type="search" class="form-control" placeholder="Enter the city" @bind="SVM.Location" @bind:event="oninput"
+           @onkeydown="SVM.HandleKeyDown" @onkeydown:stopPropagation/>
+    <button class="btn btn-primary " type="button">
+        <i class="bi bi-search me-2"></i>
+    </button>
+
+    <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+         @(SVM.Mode == "Curr" ? "Current weather" : "Forecast weather")
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow">
+        <li>
+            <button class="dropdown-item" type="button" @onclick=SVM.SelectMode data-bs-toggle="dropdown">
+                @(SVM.Mode == "Curr" ? "Forecast weather" : "Current weather")
+            </button>
+        </li>
+
+    </ul>
+</div>
+

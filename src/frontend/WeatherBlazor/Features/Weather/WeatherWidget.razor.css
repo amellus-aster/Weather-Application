@@ -1,0 +1,12 @@
+ .clock {
+    display: flex;
+     height: 200px;
+     width: 30%;
+     justify-content: center;
+     align-items: center;
+ }
+
+ .widget {
+     height: 200px;
+     width: 70%;
+ }
