@@ -1,6 +1,6 @@
 # 🌤️ MyWeatherApp - Fullstack Weather Application
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
+[![CI Pipeline](https://github.com/amellus-aster/Weather-Application/actions/workflows/ci.yaml/badge.svg)](https://github.com/amellus-aster/Weather-Application/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docker](https://img.shields.io/badge/Docker-Supported-blue.svg)](#getting-started)
 

@@ -48,10 +48,10 @@ jobs:
         include: 
           - name: backend
             context: . 
-            dockerfile: ./src/backend/WeatherAPI/Dockerfile 
+            dockerfile: ./src/backend/WeatherAPI/Dockerfile
           - name: frontend
             context: . 
-            dockerfile: ./src/frontend/Dockerfile
+            dockerfile: ./src/frontend/WeatherBlazor/Dockerfile
     steps: 
       - name: Checkout source code
         uses: actions/checkout@v4
