@@ -1,0 +1,8 @@
+﻿{
+  IsSuccess: true,
+  Data: {
+    AccessToken: token,
+    ExpiresAt: DateTime_1,
+    TokenType: Bearer
+  }
+}

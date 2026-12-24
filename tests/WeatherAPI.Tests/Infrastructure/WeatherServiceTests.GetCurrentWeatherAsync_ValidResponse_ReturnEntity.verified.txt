@@ -1,0 +1,11 @@
+﻿{
+  Location: London,
+  Country: United Kingdom,
+  TemperatureC: 14.2,
+  Condition: Partly cloudy,
+  WindSpeed: 9.6,
+  Humidity: 51.0,
+  FeelslikeC: 13.1,
+  UvIndex: 1.0,
+  Cloud: 75.0
+}

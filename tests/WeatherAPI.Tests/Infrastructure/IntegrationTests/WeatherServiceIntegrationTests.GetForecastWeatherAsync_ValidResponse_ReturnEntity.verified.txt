@@ -1,0 +1,42 @@
+﻿{
+  Location: London,
+  Country: United Kingdom,
+  Forecast: [
+    {
+      Date: 2026-04-30,
+      Sunrise: Time_1,
+      Sunset: Time_2,
+      MoonPhase: Waxing Gibbous,
+      Condition: Partly Cloudy,
+      MaxTempC: 17.6,
+      MinTempC: 9.9,
+      AvgTempC: 13.6,
+      MaxWindKph: 23.8,
+      AvgHumidity: 53.0
+    },
+    {
+      Date: 2026-05-01,
+      Sunrise: Time_3,
+      Sunset: Time_4,
+      MoonPhase: Full Moon,
+      Condition: Partly Cloudy,
+      MaxTempC: 19.2,
+      MinTempC: 11.5,
+      AvgTempC: 15.1,
+      MaxWindKph: 18.5,
+      AvgHumidity: 48.0
+    },
+    {
+      Date: 2026-05-02,
+      Sunrise: Time_5,
+      Sunset: Time_6,
+      MoonPhase: Full Moon,
+      Condition: Partly Cloudy,
+      MaxTempC: 21.0,
+      MinTempC: 12.8,
+      AvgTempC: 16.9,
+      MaxWindKph: 15.2,
+      AvgHumidity: 45.0
+    }
+  ]
+}

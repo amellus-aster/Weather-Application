@@ -1,0 +1,7 @@
+﻿{
+  Id: Guid_1,
+  Email: test@example.com,
+  PasswordHash: hashed123,
+  Role: User,
+  CreatedAtUtc: DateTime_1
+}

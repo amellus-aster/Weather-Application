@@ -1,0 +1,4 @@
+﻿{
+  IsSuccess: false,
+  Error: An unexpected error occurred
+}

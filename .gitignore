@@ -482,9 +482,7 @@ $RECYCLE.BIN/
 *.swp
 # Verify (Snapshottesting) 
 *.received.txt
-*.verified.txt
 *.received.json
-*.verified.json
 # Database
 *.db
 *.db-shm
