@@ -10,6 +10,8 @@ using Serilog;
 using Scalar.AspNetCore;
 using MyWeatherApplication.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Serilog.Formatting.Compact;
+using Prometheus; 
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +21,11 @@ builder.Logging.ClearProviders();
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
     .CreateLogger();
-builder.Host.UseSerilog();
+builder.Host.UseSerilog((context, configuration) =>
+    configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .Enrich.FromLogContext()
+        .WriteTo.Console(new CompactJsonFormatter()));
 //add rate limit service
 builder.Services.AddRateLimiter(options =>
 {
@@ -47,7 +53,7 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
-        
+
         ValidIssuer = jwtSettings!.Issuer,
         ValidAudience = jwtSettings.Audience,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey))
@@ -55,34 +61,38 @@ builder.Services.AddAuthentication(options =>
 });
 //add  services
 builder.Services.AddControllers();
-builder.Services.AddInfrastructureServices(builder.Configuration); 
-builder.Services.AddApplicationServices(); 
+builder.Services.AddInfrastructureServices(builder.Configuration);
+builder.Services.AddApplicationServices();
 
 //add openapi and swagger to explore the api 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddOpenApi(); 
+builder.Services.AddOpenApi();
+builder.Services.AddHealthChecks();
 var app = builder.Build();
 //use middlewares
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference(); 
+    app.MapScalarApiReference();
 }
 //use UseHttpsRedirection to must use https
 app.UseHttpsRedirection();
 //use IP logging middleware
 app.UseMiddleware<IPLoggingMiddleware>();
 //use author middleware
-app.UseAuthentication(); 
+app.UseAuthentication();
 app.UseAuthorization();
 //use rate
 app.UseRateLimiter();
+app.UseHttpMetrics(); // Tự động đếm số request, mã trạng thái HTTP, thời gian phản hồi
+app.MapMetrics();     // Mở endpoint GET /metrics cho Prometheus vào lấy số liệu
 //map controller with retelimiting fixed
 app.MapControllers().RequireRateLimiting("fixed");
-
+//map health check
+app.MapHealthChecks("/health");
 using (var scope = app.Services.CreateScope())
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>(); 
-    dbContext.Database.Migrate(); 
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    dbContext.Database.Migrate();
 }
 app.Run();
