@@ -82,7 +82,7 @@ jobs:
         with: 
           image-ref: ${{ env.REGISTRY }}/${{ steps.repo_name.outputs.owner }}/${{ steps.repo_name.outputs.repo }}-${{ matrix.name }}:latest
           format: 'table'
-          exit-code: '0' # Để '0' khi mới làm để xem báo cáo; đổi thành '1' nếu muốn chặn push khi có lỗi bảo mật
+          exit-code: '1'
           severity: 'CRITICAL,HIGH'
       - name: Push Docker image to GHCR 
         uses: docker/build-push-action@v6
@@ -93,3 +93,20 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ steps.repo_name.outputs.owner }}/${{ steps.repo_name.outputs.repo }}-${{ matrix.name }}:latest
             ${{ env.REGISTRY }}/${{ steps.repo_name.outputs.owner }}/${{ steps.repo_name.outputs.repo }}-${{ matrix.name }}:${{ github.sha }}
+  # Job 3: SSH to EC2 and update container (CD)
+  deploy: 
+    needs: docker-and-security
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/Weather-Application
+            docker compose pull backend frontend
+            docker compose up -d database backend frontend nginx
