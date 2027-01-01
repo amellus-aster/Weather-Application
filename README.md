@@ -2,7 +2,7 @@
 
 [![CI Pipeline](https://github.com/amellus-aster/Weather-Application/actions/workflows/ci.yaml/badge.svg)](https://github.com/amellus-aster/Weather-Application/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Docker](https://img.shields.io/badge/Docker-Supported-blue.svg)](#getting-started)
+[![Docker](https://img.shields.io/badge/Docker-Supported-blue.svg)](#-quick-start-recommended-with-docker)
 
 A modern, production-ready fullstack application that delivers real-time weather forecasts and insights. Built using **Clean Architecture**, **CQRS with MediatR**, **.NET 10 Web API**, **Blazor Server**, **PostgreSQL**, and containerized end-to-end with **Docker Compose**.
 
@@ -23,6 +23,9 @@ A modern, production-ready fullstack application that delivers real-time weather
 
 ### 🔹 DevOps & Testing Ecosystem
 - **Containerization:** Docker & Docker Compose
+- **Reverse Proxy & Cloud:** Nginx, AWS EC2 (`t3.micro`)
+- **CI/CD & Security:** GitHub Actions, GHCR (GitHub Container Registry), Trivy
+- **Observability:** Prometheus, Grafana, Loki, Grafana Alloy
 - **Testing Frameworks:** xUnit, Moq, MockHttp
 - **Integration Testing:** **Testcontainers** for isolated PostgreSQL instances
 - **API Mocking & Regression:** WireMock.Net, **Verify.Xunit** (Snapshot Testing)
@@ -49,14 +52,14 @@ The easiest way to run the entire stack (Database, API, and Web UI) is using **D
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/amellus-aster/Weather-application
-cd MyWeatherApp
+git clone https://github.com/amellus-aster/Weather-Application
+cd Weather-Application
 
 ```
 
 ### 2️⃣ Configure Environment Variables
 
-1. Create a `.env` file in the project root directory (the same folder where `docker-compose.yml` is located) by copying the template file:
+1. Create a `.env` file in the project root directory (the same folder where `docker-compose.yaml` is located) by copying the template file:
 
    ```bash
    cp .env.example .env
@@ -119,26 +122,49 @@ dotnet run
 
 5. Explore interactive API docs with **Scalar UI** at: `https://localhost:5103/scalar`
 
+## 🔄 CI/CD Pipeline (GitHub Actions)
 
-## 🧪 Running Tests
+Defined in `.github/workflows/ci.yaml`, triggered on `push` / `pull_request` to `main`:
 
-Execute the entire test suite (Unit, Integration & Snapshot tests):
+1. **`build-and-test`:** Restores, builds (`Release`), and runs all .NET 10 tests.
+2. **`docker-and-security`** *(push to `main` only)*: Builds `backend` and `frontend` images, scans with **Trivy** (blocks `HIGH`/`CRITICAL` CVEs), and pushes to **GHCR**.
+3. **`deploy`:** Connects to **AWS EC2** via SSH, pulls pre-built images (`docker compose pull`), and updates the running containers.
 
-```bash
-dotnet test
-
-```
-
-> ⚠️ **Snapshot Testing Notice:**
-> Integration tests use **Verify.Xunit**. If tests fail due to intentionally changed API outputs, inspect the generated `*.received.json` files against `*.verified.json`. If the changes are valid, approve them by updating the baseline `.verified.` files and re-running `dotnet test`.
+### Required GitHub Secrets
+| Secret | Description |
+| :--- | :--- |
+| `EC2_HOST` | EC2 Public IPv4 address |
+| `EC2_USER` | SSH username (e.g. `ubuntu`) |
+| `EC2_SSH_KEY` | Full `.pem` private key contents |
 
 ---
+
+## 📊 Observability (Prometheus, Grafana, Loki & Alloy)
+
+- **Nginx:** Acts as the reverse proxy routing public traffic to `frontend` and `backend`.
+- **Prometheus:** Scrapes and stores application/container metrics.
+- **Loki & Alloy:** **Grafana Alloy** collects and forwards logs to **Loki** for centralized storage.
+- **Grafana:** Visualizes both metrics (Prometheus) and logs (Loki) in a single dashboard.
+
+Monitoring ports are kept closed from the public Internet. Access them securely via **SSH Tunnel**:
+```bash
+ssh -i <path-to-key.pem> -L 3000:localhost:3000 -L 9090:localhost:9090 ubuntu@<EC2_PUBLIC_IP>
+```
 
 ## 📂 Repository Structure
 
 ```text
 MyWeatherApplication/
-├── docker-compose.yml          # Orchestrates Database, Backend API & Frontend UI
+├── .github/
+│   └── workflows/
+│       └── ci.yaml             # CI/CD pipeline
+├── monitoring/                 # Observability stack configs
+│   ├── config.alloy            # Grafana Alloy log/metrics collector config
+│   ├── loki-config.yaml        # Loki log aggregation config
+│   └── prometheus.yaml         # Prometheus scrape config
+├── nginx/
+│   └── nginx.conf              # Nginx reverse proxy config
+├── docker-compose.yaml          # Orchestrates Database, Backend API & Frontend UI
 ├── .env                        # Local secrets & environment config (ignored by git)
 ├── .gitignore                  # Git suppression rules for .NET, Docker, and secrets
 ├── src/
